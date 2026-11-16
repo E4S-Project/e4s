@@ -35,11 +35,13 @@
 #                            unencrypted -- only obfuscated -- under the state directory. That directory
 #                            is mode 0700, so keep it on private storage. Where a secret service
 #                            (gnome-keyring/kwallet) runs, pass --password-store=gnome-libsecret.
-#   --no-sandbox             added only when running as root; otherwise pass it yourself where the
-#                            setuid chrome-sandbox cannot work (e.g. Apptainer without user namespaces).
+#   --no-sandbox             added with a warning for root or when the user-namespace probe fails.
+#                            The probe is conservative and may disable a usable setuid sandbox.
 # GUI output goes to <state>/orca.log unless it is a foreground launch from a terminal. Warnings are
 # printed on the terminal first and repeated in the log.
 set -eu
+# shellcheck source=electron-sandbox.sh
+. /usr/local/lib/e4s/electron-sandbox.sh
 
 APP=/opt/Orca
 GUI=$APP/orca-ide
@@ -105,19 +107,34 @@ case " $* " in
 esac
 opts+=(--disable-gpu-sandbox --disable-gpu --use-gl=swiftshader --ozone-platform=x11 --disable-dev-shm-usage
        --user-data-dir="$ORCA_USER_DATA_PATH")
-[ "$(id -u)" -eq 0 ] && opts+=(--no-sandbox)
+e4s_electron_sandbox orca-ide "$@"
+opts+=("${sandbox_opts[@]}")
+[ -z "$sandbox_warning" ] || warnings+=("$sandbox_warning")
 
-for w in "${warnings[@]}"; do echo "orca-ide: WARNING: $w" >&2; done
+for w in "${warnings[@]}"; do
+  [ "$w" = "$sandbox_warning" ] || echo "orca-ide: WARNING: $w" >&2
+done
 
 if [ -n "$detach" ] || [ ! -t 2 ]; then
   log=$state/orca.log
   [ "$(stat -c %s "$log" 2>/dev/null || echo 0)" -gt 5242880 ] && mv -f "$log" "$log.old"
-  exec >>"$log" 2>&1
+  exec 3>&2 >>"$log" 2>&1
   for w in "${warnings[@]}"; do echo "orca-ide: WARNING: $w"; done
 fi
 
 if [ -n "$detach" ]; then
-  setsid -f "$GUI" "${opts[@]}" "$@" </dev/null
+  setsid --wait "$GUI" "${opts[@]}" "$@" </dev/null 3>&- &
+  pid=$!
+  sleep 2
+  if ! kill -0 "$pid" 2>/dev/null; then
+    status=0
+    wait "$pid" || status=$?
+    if [ "$status" -ne 0 ]; then
+      echo "orca-ide: ERROR: GUI exited during startup (status $status); last lines of $log:" >&3
+      tail -n 30 "$log" >&3
+      exit "$status"
+    fi
+  fi
 else
-  exec "$GUI" "${opts[@]}" "$@"
+  exec "$GUI" "${opts[@]}" "$@" 3>&-
 fi

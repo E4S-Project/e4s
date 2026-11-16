@@ -103,6 +103,7 @@ fi
 [ -u /opt/Orca/chrome-sandbox ] || echo "[orca] WARNING: /opt/Orca/chrome-sandbox is not setuid; non-root GUI needs user namespaces" >&2
 
 install -D -m 0755 "$SRC/orca-ide.sh" /usr/local/bin/orca-ide
+install -D -m 0644 "$SRC/electron-sandbox.sh" /usr/local/lib/e4s/electron-sandbox.sh
 install -D -m 0644 "$SRC/orca-ide.desktop" /usr/local/share/applications/orca-ide.desktop
 command -v update-desktop-database >/dev/null && update-desktop-database /usr/local/share/applications || true
 

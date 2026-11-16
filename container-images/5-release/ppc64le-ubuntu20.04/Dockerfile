@@ -233,7 +233,7 @@ RUN mkdir /usr/local/codium \
  && wget -q https://github.com/VSCodium/vscodium/releases/download/1.99.32846/VSCodium-linux-ppc64le-1.99.32846.tar.gz \
  && tar xzf VSCodium-linux-ppc64le-1.99.32846.tar.gz \
  && rm -rf VSCodium-linux-ppc64le-1.99.32846.tar.gz \
- && echo export PATH=/usr/local/codium/bin:'$PATH' >> /etc/bash.bashrc
+ && echo export PATH='$PATH':/usr/local/codium/bin >> /etc/bash.bashrc
 
 # RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 #     --mount=type=cache,target=/var/lib/apt,sharing=locked \

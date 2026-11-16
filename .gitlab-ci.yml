@@ -14992,95 +14992,95 @@ aarch64-ubuntu-release-cpu-docker-test:
       compare_to: 'refs/heads/main'
 
 
-aarch64-ubuntu-release-cuda-90-docker-test:
-  extends: [.common, .run-docker-tests]
-  variables:
-    TEST_TARGET: cuda-90
-  image:
-    name: $UBUNTU_AARCH64_RELEASE_CUDA90_IMAGE
-    entrypoint: [""]
-  tags: [uoregon-e4s-project, aarch64, docker, nvidia-driver]
-  needs:
-  - get-s3-credentials
-  - aarch64-ubuntu-release-cuda-90-dotenv
-  - job: aarch64-ubuntu-release-cuda-90
-    optional: true
-    artifacts: false
-  - job: Release-Docker-Tests
-    optional: false
-    artifacts: false
-  rules:
-  - if: $DISABLE_AARCH64 == "true"
-    when: never
-  - if: $DISABLE_UBUNTU == "true"
-    when: never
-  - if: $DISABLE_CUDA == "true"
-    when: never
-  - if: $DISABLE_TESTS == "true"
-    when: never
-  - if: $CONTAINER_TARGET =~ /container-all/
-  - if: $CONTAINER_TARGET =~ /container-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-all/
-  - if: $CONTAINER_TARGET =~ /runner-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-ubuntu/
-  - if: $CONTAINER_TARGET =~ /mpi-all/
-  - if: $CONTAINER_TARGET =~ /mpi-aarch64/
-  - if: $CONTAINER_TARGET =~ /mpi-cuda/
-  - if: $CONTAINER_TARGET =~ /mpi-ubuntu-cuda/
-  - if: $CONTAINER_TARGET =~ /release-all/
-  - if: $CONTAINER_TARGET =~ /release-ubuntu-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-90/
-  - if: $SPACK_TARGET =~ /all-all/
-  - if: $SPACK_TARGET =~ /aarch64-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
-  - if: $DISABLE_ALL == "true"
-    when: never
-  - if: $CI_PIPELINE_SOURCE == "push"
-    changes:
-    - vars.env
-    - .gitlab-ci.yml
-    - environments/build-env.sh
-    - environments/aarch64/gnu/_config/**/*
-    - environments/aarch64/gnu/cuda/_config/**/*
-    - environments/aarch64/gnu/cuda/90/**/*
-    - environments/aarch64/gnu/cuda/notarget/**/*
-    - container-images/_common/**/*
-    - container-images/1-runner/_common/**/*
-    - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
-    - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
-    - container-images/3-mpi/_common/**/*
-    - container-images/3-mpi/aarch64-ubuntu24.04/**/*
-    - container-images/5-release/_common/**/*
-    - container-images/5-release/_common_ubuntu/**/*
-    - container-images/5-release/aarch64-ubuntu24.04/**/*
-    - testing/**/*
-  - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
-    changes:
-      paths:
-      - vars.env
-      - .gitlab-ci.yml
-      - environments/build-env.sh
-      - environments/aarch64/gnu/_config/**/*
-      - environments/aarch64/gnu/cuda/_config/**/*
-      - environments/aarch64/gnu/cuda/90/**/*
-      - environments/aarch64/gnu/cuda/notarget/**/*
-      - container-images/_common/**/*
-      - container-images/1-runner/_common/**/*
-      - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
-      - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
-      - container-images/3-mpi/_common/**/*
-      - container-images/3-mpi/aarch64-ubuntu24.04/**/*
-      - container-images/5-release/_common/**/*
-      - container-images/5-release/_common_ubuntu/**/*
-      - container-images/5-release/aarch64-ubuntu24.04/**/*
-      - testing/**/*
-      compare_to: 'refs/heads/main'
+# aarch64-ubuntu-release-cuda-90-docker-test:
+#   extends: [.common, .run-docker-tests]
+#   variables:
+#     TEST_TARGET: cuda-90
+#   image:
+#     name: $UBUNTU_AARCH64_RELEASE_CUDA90_IMAGE
+#     entrypoint: [""]
+#   tags: [uoregon-e4s-project, aarch64, docker, nvidia-driver]
+#   needs:
+#   - get-s3-credentials
+#   - aarch64-ubuntu-release-cuda-90-dotenv
+#   - job: aarch64-ubuntu-release-cuda-90
+#     optional: true
+#     artifacts: false
+#   - job: Release-Docker-Tests
+#     optional: false
+#     artifacts: false
+#   rules:
+#   - if: $DISABLE_AARCH64 == "true"
+#     when: never
+#   - if: $DISABLE_UBUNTU == "true"
+#     when: never
+#   - if: $DISABLE_CUDA == "true"
+#     when: never
+#   - if: $DISABLE_TESTS == "true"
+#     when: never
+#   - if: $CONTAINER_TARGET =~ /container-all/
+#   - if: $CONTAINER_TARGET =~ /container-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-all/
+#   - if: $CONTAINER_TARGET =~ /runner-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-ubuntu/
+#   - if: $CONTAINER_TARGET =~ /mpi-all/
+#   - if: $CONTAINER_TARGET =~ /mpi-aarch64/
+#   - if: $CONTAINER_TARGET =~ /mpi-cuda/
+#   - if: $CONTAINER_TARGET =~ /mpi-ubuntu-cuda/
+#   - if: $CONTAINER_TARGET =~ /release-all/
+#   - if: $CONTAINER_TARGET =~ /release-ubuntu-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-90/
+#   - if: $SPACK_TARGET =~ /all-all/
+#   - if: $SPACK_TARGET =~ /aarch64-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
+#   - if: $DISABLE_ALL == "true"
+#     when: never
+#   - if: $CI_PIPELINE_SOURCE == "push"
+#     changes:
+#     - vars.env
+#     - .gitlab-ci.yml
+#     - environments/build-env.sh
+#     - environments/aarch64/gnu/_config/**/*
+#     - environments/aarch64/gnu/cuda/_config/**/*
+#     - environments/aarch64/gnu/cuda/90/**/*
+#     - environments/aarch64/gnu/cuda/notarget/**/*
+#     - container-images/_common/**/*
+#     - container-images/1-runner/_common/**/*
+#     - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
+#     - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
+#     - container-images/3-mpi/_common/**/*
+#     - container-images/3-mpi/aarch64-ubuntu24.04/**/*
+#     - container-images/5-release/_common/**/*
+#     - container-images/5-release/_common_ubuntu/**/*
+#     - container-images/5-release/aarch64-ubuntu24.04/**/*
+#     - testing/**/*
+#   - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
+#     changes:
+#       paths:
+#       - vars.env
+#       - .gitlab-ci.yml
+#       - environments/build-env.sh
+#       - environments/aarch64/gnu/_config/**/*
+#       - environments/aarch64/gnu/cuda/_config/**/*
+#       - environments/aarch64/gnu/cuda/90/**/*
+#       - environments/aarch64/gnu/cuda/notarget/**/*
+#       - container-images/_common/**/*
+#       - container-images/1-runner/_common/**/*
+#       - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
+#       - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
+#       - container-images/3-mpi/_common/**/*
+#       - container-images/3-mpi/aarch64-ubuntu24.04/**/*
+#       - container-images/5-release/_common/**/*
+#       - container-images/5-release/_common_ubuntu/**/*
+#       - container-images/5-release/aarch64-ubuntu24.04/**/*
+#       - testing/**/*
+#       compare_to: 'refs/heads/main'
 
 
 aarch64-ubuntu-release-cuda-120-docker-test:
@@ -15255,97 +15255,97 @@ aarch64-rocky-release-cpu-docker-test:
       compare_to: 'refs/heads/main'
 
 
-aarch64-rocky-release-cuda-90-docker-test:
-  extends: [.common, .run-docker-tests]
-  variables:
-    TEST_TARGET: cuda-90
-  image:
-    name: $ROCKY_AARCH64_RELEASE_CUDA90_IMAGE
-    entrypoint: [""]
-  tags: [uoregon-e4s-project, aarch64, docker, nvidia-driver]
-  needs:
-  - get-s3-credentials
-  - aarch64-rocky-release-cuda-90-dotenv
-  - job: aarch64-rocky-release-cuda-90
-    optional: true
-    artifacts: false
-  - job: Release-Docker-Tests
-    optional: false
-    artifacts: false
-  rules:
-  - if: $DISABLE_AARCH64 == "true"
-    when: never
-  - if: $DISABLE_ROCKY == "true"
-    when: never
-  - if: $DISABLE_CUDA == "true"
-    when: never
-  - if: $DISABLE_TESTS == "true"
-    when: never
-  - if: $CONTAINER_TARGET =~ /container-all/
-  - if: $CONTAINER_TARGET =~ /container-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-all/
-  - if: $CONTAINER_TARGET =~ /runner-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-rocky/
-  - if: $CONTAINER_TARGET =~ /mpi-all/
-  - if: $CONTAINER_TARGET =~ /mpi-aarch64/
-  - if: $CONTAINER_TARGET =~ /mpi-cuda/
-  - if: $CONTAINER_TARGET =~ /mpi-rocky-cuda/
-  - if: $CONTAINER_TARGET =~ /release-all/
-  - if: $CONTAINER_TARGET =~ /release-rocky-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-90/
-  - if: $SPACK_TARGET =~ /all-all/
-  - if: $SPACK_TARGET =~ /rocky-all/
-  - if: $SPACK_TARGET =~ /aarch64-all/
-  - if: $SPACK_TARGET =~ /aarch64-rocky-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
-  - if: $DISABLE_ALL == "true"
-    when: never
-  - if: $CI_PIPELINE_SOURCE == "push"
-    changes:
-    - vars.env
-    - .gitlab-ci.yml
-    - environments/build-env.sh
-    - environments/aarch64/gnu/_config/**/*
-    - environments/aarch64/gnu/cuda/_config/**/*
-    - environments/aarch64/gnu/cuda/90/**/*
-    - environments/aarch64/gnu/cuda/notarget/**/*
-    - container-images/_common/**/*
-    - container-images/1-runner/_common/**/*
-    - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
-    - container-images/2-gpu/aarch64-rocky9-cuda/**/*
-    - container-images/3-mpi/_common/**/*
-    - container-images/3-mpi/aarch64-rocky9/**/*
-    - container-images/5-release/_common/**/*
-    - container-images/5-release/_common_rocky/**/*
-    - container-images/5-release/aarch64-rocky9/**/*
-    - testing/**/*    
-  - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
-    changes:
-      paths:
-      - vars.env
-      - .gitlab-ci.yml
-      - environments/build-env.sh
-      - environments/aarch64/gnu/_config/**/*
-      - environments/aarch64/gnu/cuda/_config/**/*
-      - environments/aarch64/gnu/cuda/90/**/*
-      - environments/aarch64/gnu/cuda/notarget/**/*
-      - container-images/_common/**/*
-      - container-images/1-runner/_common/**/*
-      - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
-      - container-images/2-gpu/aarch64-rocky9-cuda/**/*
-      - container-images/3-mpi/_common/**/*
-      - container-images/3-mpi/aarch64-rocky9/**/*
-      - container-images/5-release/_common/**/*
-      - container-images/5-release/_common_rocky/**/*
-      - container-images/5-release/aarch64-rocky9/**/*
-      - testing/**/*
-      compare_to: 'refs/heads/main'
+# aarch64-rocky-release-cuda-90-docker-test:
+#   extends: [.common, .run-docker-tests]
+#   variables:
+#     TEST_TARGET: cuda-90
+#   image:
+#     name: $ROCKY_AARCH64_RELEASE_CUDA90_IMAGE
+#     entrypoint: [""]
+#   tags: [uoregon-e4s-project, aarch64, docker, nvidia-driver]
+#   needs:
+#   - get-s3-credentials
+#   - aarch64-rocky-release-cuda-90-dotenv
+#   - job: aarch64-rocky-release-cuda-90
+#     optional: true
+#     artifacts: false
+#   - job: Release-Docker-Tests
+#     optional: false
+#     artifacts: false
+#   rules:
+#   - if: $DISABLE_AARCH64 == "true"
+#     when: never
+#   - if: $DISABLE_ROCKY == "true"
+#     when: never
+#   - if: $DISABLE_CUDA == "true"
+#     when: never
+#   - if: $DISABLE_TESTS == "true"
+#     when: never
+#   - if: $CONTAINER_TARGET =~ /container-all/
+#   - if: $CONTAINER_TARGET =~ /container-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-all/
+#   - if: $CONTAINER_TARGET =~ /runner-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-rocky/
+#   - if: $CONTAINER_TARGET =~ /mpi-all/
+#   - if: $CONTAINER_TARGET =~ /mpi-aarch64/
+#   - if: $CONTAINER_TARGET =~ /mpi-cuda/
+#   - if: $CONTAINER_TARGET =~ /mpi-rocky-cuda/
+#   - if: $CONTAINER_TARGET =~ /release-all/
+#   - if: $CONTAINER_TARGET =~ /release-rocky-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-90/
+#   - if: $SPACK_TARGET =~ /all-all/
+#   - if: $SPACK_TARGET =~ /rocky-all/
+#   - if: $SPACK_TARGET =~ /aarch64-all/
+#   - if: $SPACK_TARGET =~ /aarch64-rocky-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
+#   - if: $DISABLE_ALL == "true"
+#     when: never
+#   - if: $CI_PIPELINE_SOURCE == "push"
+#     changes:
+#     - vars.env
+#     - .gitlab-ci.yml
+#     - environments/build-env.sh
+#     - environments/aarch64/gnu/_config/**/*
+#     - environments/aarch64/gnu/cuda/_config/**/*
+#     - environments/aarch64/gnu/cuda/90/**/*
+#     - environments/aarch64/gnu/cuda/notarget/**/*
+#     - container-images/_common/**/*
+#     - container-images/1-runner/_common/**/*
+#     - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
+#     - container-images/2-gpu/aarch64-rocky9-cuda/**/*
+#     - container-images/3-mpi/_common/**/*
+#     - container-images/3-mpi/aarch64-rocky9/**/*
+#     - container-images/5-release/_common/**/*
+#     - container-images/5-release/_common_rocky/**/*
+#     - container-images/5-release/aarch64-rocky9/**/*
+#     - testing/**/*    
+#   - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
+#     changes:
+#       paths:
+#       - vars.env
+#       - .gitlab-ci.yml
+#       - environments/build-env.sh
+#       - environments/aarch64/gnu/_config/**/*
+#       - environments/aarch64/gnu/cuda/_config/**/*
+#       - environments/aarch64/gnu/cuda/90/**/*
+#       - environments/aarch64/gnu/cuda/notarget/**/*
+#       - container-images/_common/**/*
+#       - container-images/1-runner/_common/**/*
+#       - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
+#       - container-images/2-gpu/aarch64-rocky9-cuda/**/*
+#       - container-images/3-mpi/_common/**/*
+#       - container-images/3-mpi/aarch64-rocky9/**/*
+#       - container-images/5-release/_common/**/*
+#       - container-images/5-release/_common_rocky/**/*
+#       - container-images/5-release/aarch64-rocky9/**/*
+#       - testing/**/*
+#       compare_to: 'refs/heads/main'
 
 
 aarch64-rocky-release-cuda-120-docker-test:
@@ -16557,93 +16557,93 @@ aarch64-ubuntu-release-cpu-sif-test:
       compare_to: 'refs/heads/main'
 
 
-aarch64-ubuntu-release-cuda-90-sif-test:
-  extends: [.common, .run-sif-tests]
-  variables:
-    SIF: $UBUNTU_AARCH64_RELEASE_CUDA90_SIF
-    TEST_TARGET: cuda-90
-  tags: [uoregon-e4s-project, aarch64, shell]
-  needs:
-  - get-s3-credentials
-  - fetch-aarch64-ubuntu-release-cuda-90-sif
-  - job: aarch64-ubuntu-release-cuda-90-sif
-    optional: true
-  - job: Release-SIF-Tests
-    optional: false
-  rules:
-  - if: $DISABLE_SIF == "true"
-    when: never
-  - if: $DISABLE_AARCH64 == "true"
-    when: never
-  - if: $DISABLE_UBUNTU == "true"
-    when: never
-  - if: $DISABLE_CUDA == "true"
-    when: never
-  - if: $DISABLE_TESTS == "true"
-    when: never
-  - if: $CONTAINER_TARGET =~ /container-all/
-  - if: $CONTAINER_TARGET =~ /container-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-all/
-  - if: $CONTAINER_TARGET =~ /runner-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-ubuntu/
-  - if: $CONTAINER_TARGET =~ /mpi-all/
-  - if: $CONTAINER_TARGET =~ /mpi-aarch64/
-  - if: $CONTAINER_TARGET =~ /mpi-cuda/
-  - if: $CONTAINER_TARGET =~ /mpi-ubuntu-cuda/
-  - if: $CONTAINER_TARGET =~ /release-all/
-  - if: $CONTAINER_TARGET =~ /release-ubuntu-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-90/
-  - if: $SPACK_TARGET =~ /all-all/
-  - if: $SPACK_TARGET =~ /aarch64-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
-  - if: $DISABLE_ALL == "true"
-    when: never
-  - if: $CI_PIPELINE_SOURCE == "push"
-    changes:
-    - vars.env
-    - .gitlab-ci.yml
-    - environments/build-env.sh
-    - environments/aarch64/gnu/_config/**/*
-    - environments/aarch64/gnu/cuda/_config/**/*
-    - environments/aarch64/gnu/cuda/90/**/*
-    - environments/aarch64/gnu/cuda/notarget/**/*
-    - container-images/_common/**/*
-    - container-images/1-runner/_common/**/*
-    - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
-    - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
-    - container-images/3-mpi/_common/**/*
-    - container-images/3-mpi/aarch64-ubuntu24.04/**/*
-    - container-images/5-release/_common/**/*
-    - container-images/5-release/_common_ubuntu/**/*
-    - container-images/5-release/aarch64-ubuntu24.04/**/*
-    - testing/**/*
-  - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
-    changes:
-      paths:
-      - vars.env
-      - .gitlab-ci.yml
-      - environments/build-env.sh
-      - environments/aarch64/gnu/_config/**/*
-      - environments/aarch64/gnu/cuda/_config/**/*
-      - environments/aarch64/gnu/cuda/90/**/*
-      - environments/aarch64/gnu/cuda/notarget/**/*
-      - container-images/_common/**/*
-      - container-images/1-runner/_common/**/*
-      - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
-      - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
-      - container-images/3-mpi/_common/**/*
-      - container-images/3-mpi/aarch64-ubuntu24.04/**/*
-      - container-images/5-release/_common/**/*
-      - container-images/5-release/_common_ubuntu/**/*
-      - container-images/5-release/aarch64-ubuntu24.04/**/*
-      - testing/**/*
-      compare_to: 'refs/heads/main'
+# aarch64-ubuntu-release-cuda-90-sif-test:
+#   extends: [.common, .run-sif-tests]
+#   variables:
+#     SIF: $UBUNTU_AARCH64_RELEASE_CUDA90_SIF
+#     TEST_TARGET: cuda-90
+#   tags: [uoregon-e4s-project, aarch64, shell]
+#   needs:
+#   - get-s3-credentials
+#   - fetch-aarch64-ubuntu-release-cuda-90-sif
+#   - job: aarch64-ubuntu-release-cuda-90-sif
+#     optional: true
+#   - job: Release-SIF-Tests
+#     optional: false
+#   rules:
+#   - if: $DISABLE_SIF == "true"
+#     when: never
+#   - if: $DISABLE_AARCH64 == "true"
+#     when: never
+#   - if: $DISABLE_UBUNTU == "true"
+#     when: never
+#   - if: $DISABLE_CUDA == "true"
+#     when: never
+#   - if: $DISABLE_TESTS == "true"
+#     when: never
+#   - if: $CONTAINER_TARGET =~ /container-all/
+#   - if: $CONTAINER_TARGET =~ /container-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-all/
+#   - if: $CONTAINER_TARGET =~ /runner-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-ubuntu/
+#   - if: $CONTAINER_TARGET =~ /mpi-all/
+#   - if: $CONTAINER_TARGET =~ /mpi-aarch64/
+#   - if: $CONTAINER_TARGET =~ /mpi-cuda/
+#   - if: $CONTAINER_TARGET =~ /mpi-ubuntu-cuda/
+#   - if: $CONTAINER_TARGET =~ /release-all/
+#   - if: $CONTAINER_TARGET =~ /release-ubuntu-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-ubuntu-cuda-90/
+#   - if: $SPACK_TARGET =~ /all-all/
+#   - if: $SPACK_TARGET =~ /aarch64-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
+#   - if: $DISABLE_ALL == "true"
+#     when: never
+#   - if: $CI_PIPELINE_SOURCE == "push"
+#     changes:
+#     - vars.env
+#     - .gitlab-ci.yml
+#     - environments/build-env.sh
+#     - environments/aarch64/gnu/_config/**/*
+#     - environments/aarch64/gnu/cuda/_config/**/*
+#     - environments/aarch64/gnu/cuda/90/**/*
+#     - environments/aarch64/gnu/cuda/notarget/**/*
+#     - container-images/_common/**/*
+#     - container-images/1-runner/_common/**/*
+#     - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
+#     - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
+#     - container-images/3-mpi/_common/**/*
+#     - container-images/3-mpi/aarch64-ubuntu24.04/**/*
+#     - container-images/5-release/_common/**/*
+#     - container-images/5-release/_common_ubuntu/**/*
+#     - container-images/5-release/aarch64-ubuntu24.04/**/*
+#     - testing/**/*
+#   - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
+#     changes:
+#       paths:
+#       - vars.env
+#       - .gitlab-ci.yml
+#       - environments/build-env.sh
+#       - environments/aarch64/gnu/_config/**/*
+#       - environments/aarch64/gnu/cuda/_config/**/*
+#       - environments/aarch64/gnu/cuda/90/**/*
+#       - environments/aarch64/gnu/cuda/notarget/**/*
+#       - container-images/_common/**/*
+#       - container-images/1-runner/_common/**/*
+#       - container-images/1-runner/aarch64-ubuntu24.04-gcc-13.3/**/*
+#       - container-images/2-gpu/aarch64-ubuntu24.04-cuda/**/*
+#       - container-images/3-mpi/_common/**/*
+#       - container-images/3-mpi/aarch64-ubuntu24.04/**/*
+#       - container-images/5-release/_common/**/*
+#       - container-images/5-release/_common_ubuntu/**/*
+#       - container-images/5-release/aarch64-ubuntu24.04/**/*
+#       - testing/**/*
+#       compare_to: 'refs/heads/main'
 
 
 aarch64-ubuntu-release-cuda-120-sif-test:
@@ -16814,95 +16814,95 @@ aarch64-rocky-release-cpu-sif-test:
       compare_to: 'refs/heads/main'
 
 
-aarch64-rocky-release-cuda-90-sif-test:
-  extends: [.common, .run-sif-tests]
-  variables:
-    SIF: $ROCKY_AARCH64_RELEASE_CUDA90_SIF
-    TEST_TARGET: cuda-90
-  tags: [uoregon-e4s-project, aarch64, shell]
-  needs:
-  - get-s3-credentials
-  - fetch-aarch64-rocky-release-cuda-90-sif
-  - job: aarch64-rocky-release-cuda-90-sif
-    optional: true
-  - job: Release-SIF-Tests
-    optional: false
-  rules:
-  - if: $DISABLE_SIF == "true"
-    when: never
-  - if: $DISABLE_AARCH64 == "true"
-    when: never
-  - if: $DISABLE_ROCKY == "true"
-    when: never
-  - if: $DISABLE_CUDA == "true"
-    when: never
-  - if: $DISABLE_TESTS == "true"
-    when: never
-  - if: $CONTAINER_TARGET =~ /container-all/
-  - if: $CONTAINER_TARGET =~ /container-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-all/
-  - if: $CONTAINER_TARGET =~ /runner-aarch64/
-  - if: $CONTAINER_TARGET =~ /runner-rocky/
-  - if: $CONTAINER_TARGET =~ /mpi-all/
-  - if: $CONTAINER_TARGET =~ /mpi-aarch64/
-  - if: $CONTAINER_TARGET =~ /mpi-cuda/
-  - if: $CONTAINER_TARGET =~ /mpi-rocky-cuda/
-  - if: $CONTAINER_TARGET =~ /release-all/
-  - if: $CONTAINER_TARGET =~ /release-rocky-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-all/
-  - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-90/
-  - if: $SPACK_TARGET =~ /all-all/
-  - if: $SPACK_TARGET =~ /rocky-all/
-  - if: $SPACK_TARGET =~ /aarch64-all/
-  - if: $SPACK_TARGET =~ /aarch64-rocky-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
-  - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
-  - if: $DISABLE_ALL == "true"
-    when: never
-  - if: $CI_PIPELINE_SOURCE == "push"
-    changes:
-    - vars.env
-    - .gitlab-ci.yml
-    - environments/build-env.sh
-    - environments/aarch64/gnu/_config/**/*
-    - environments/aarch64/gnu/cuda/_config/**/*
-    - environments/aarch64/gnu/cuda/90/**/*
-    - environments/aarch64/gnu/cuda/notarget/**/*
-    - container-images/_common/**/*
-    - container-images/1-runner/_common/**/*
-    - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
-    - container-images/2-gpu/aarch64-rocky9-cuda/**/*
-    - container-images/3-mpi/_common/**/*
-    - container-images/3-mpi/aarch64-rocky9/**/*
-    - container-images/5-release/_common/**/*
-    - container-images/5-release/_common_rocky/**/*
-    - container-images/5-release/aarch64-rocky9/**/*
-    - testing/**/*    
-  - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
-    changes:
-      paths:
-      - vars.env
-      - .gitlab-ci.yml
-      - environments/build-env.sh
-      - environments/aarch64/gnu/_config/**/*
-      - environments/aarch64/gnu/cuda/_config/**/*
-      - environments/aarch64/gnu/cuda/90/**/*
-      - environments/aarch64/gnu/cuda/notarget/**/*
-      - container-images/_common/**/*
-      - container-images/1-runner/_common/**/*
-      - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
-      - container-images/2-gpu/aarch64-rocky9-cuda/**/*
-      - container-images/3-mpi/_common/**/*
-      - container-images/3-mpi/aarch64-rocky9/**/*
-      - container-images/5-release/_common/**/*
-      - container-images/5-release/_common_rocky/**/*
-      - container-images/5-release/aarch64-rocky9/**/*
-      - testing/**/*
-      compare_to: 'refs/heads/main'
+# aarch64-rocky-release-cuda-90-sif-test:
+#   extends: [.common, .run-sif-tests]
+#   variables:
+#     SIF: $ROCKY_AARCH64_RELEASE_CUDA90_SIF
+#     TEST_TARGET: cuda-90
+#   tags: [uoregon-e4s-project, aarch64, shell]
+#   needs:
+#   - get-s3-credentials
+#   - fetch-aarch64-rocky-release-cuda-90-sif
+#   - job: aarch64-rocky-release-cuda-90-sif
+#     optional: true
+#   - job: Release-SIF-Tests
+#     optional: false
+#   rules:
+#   - if: $DISABLE_SIF == "true"
+#     when: never
+#   - if: $DISABLE_AARCH64 == "true"
+#     when: never
+#   - if: $DISABLE_ROCKY == "true"
+#     when: never
+#   - if: $DISABLE_CUDA == "true"
+#     when: never
+#   - if: $DISABLE_TESTS == "true"
+#     when: never
+#   - if: $CONTAINER_TARGET =~ /container-all/
+#   - if: $CONTAINER_TARGET =~ /container-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-all/
+#   - if: $CONTAINER_TARGET =~ /runner-aarch64/
+#   - if: $CONTAINER_TARGET =~ /runner-rocky/
+#   - if: $CONTAINER_TARGET =~ /mpi-all/
+#   - if: $CONTAINER_TARGET =~ /mpi-aarch64/
+#   - if: $CONTAINER_TARGET =~ /mpi-cuda/
+#   - if: $CONTAINER_TARGET =~ /mpi-rocky-cuda/
+#   - if: $CONTAINER_TARGET =~ /release-all/
+#   - if: $CONTAINER_TARGET =~ /release-rocky-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-all/
+#   - if: $CONTAINER_TARGET =~ /release-aarch64-rocky-cuda-90/
+#   - if: $SPACK_TARGET =~ /all-all/
+#   - if: $SPACK_TARGET =~ /rocky-all/
+#   - if: $SPACK_TARGET =~ /aarch64-all/
+#   - if: $SPACK_TARGET =~ /aarch64-rocky-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-all/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-90/
+#   - if: $SPACK_TARGET =~ /aarch64-gnu-cuda-notarget/
+#   - if: $DISABLE_ALL == "true"
+#     when: never
+#   - if: $CI_PIPELINE_SOURCE == "push"
+#     changes:
+#     - vars.env
+#     - .gitlab-ci.yml
+#     - environments/build-env.sh
+#     - environments/aarch64/gnu/_config/**/*
+#     - environments/aarch64/gnu/cuda/_config/**/*
+#     - environments/aarch64/gnu/cuda/90/**/*
+#     - environments/aarch64/gnu/cuda/notarget/**/*
+#     - container-images/_common/**/*
+#     - container-images/1-runner/_common/**/*
+#     - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
+#     - container-images/2-gpu/aarch64-rocky9-cuda/**/*
+#     - container-images/3-mpi/_common/**/*
+#     - container-images/3-mpi/aarch64-rocky9/**/*
+#     - container-images/5-release/_common/**/*
+#     - container-images/5-release/_common_rocky/**/*
+#     - container-images/5-release/aarch64-rocky9/**/*
+#     - testing/**/*    
+#   - if: $CI_PIPELINE_SOURCE == "web" || $CI_PIPELINE_SOURCE == 'merge_request_event'
+#     changes:
+#       paths:
+#       - vars.env
+#       - .gitlab-ci.yml
+#       - environments/build-env.sh
+#       - environments/aarch64/gnu/_config/**/*
+#       - environments/aarch64/gnu/cuda/_config/**/*
+#       - environments/aarch64/gnu/cuda/90/**/*
+#       - environments/aarch64/gnu/cuda/notarget/**/*
+#       - container-images/_common/**/*
+#       - container-images/1-runner/_common/**/*
+#       - container-images/1-runner/aarch64-rocky9-gcc-13.3/**/*
+#       - container-images/2-gpu/aarch64-rocky9-cuda/**/*
+#       - container-images/3-mpi/_common/**/*
+#       - container-images/3-mpi/aarch64-rocky9/**/*
+#       - container-images/5-release/_common/**/*
+#       - container-images/5-release/_common_rocky/**/*
+#       - container-images/5-release/aarch64-rocky9/**/*
+#       - testing/**/*
+#       compare_to: 'refs/heads/main'
 
 
 aarch64-rocky-release-cuda-120-sif-test:

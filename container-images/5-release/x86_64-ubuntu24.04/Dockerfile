@@ -1,3 +1,4 @@
+
 # check=skip=InvalidDefaultArgInFrom
 
 ARG CPU_BASE_IMAGE
@@ -834,9 +835,6 @@ RUN /install-npm-packages-openclaw.sh \
 
 COPY --from=release-common install-ollama.sh /tmp/install-ollama.sh
 RUN ollama_installer=/tmp/install-ollama.sh \
- && curl -fsSL https://ollama.com/install.sh --output $ollama_installer \
- && sed -i '/install_cuda_driver_apt() {/a echo Skipping NVIDIA driver install && return' $ollama_installer \
- && sed -i '/install_cuda_driver_yum() {/a echo Skipping NVIDIA driver install && return' $ollama_installer \
  && chmod +x $ollama_installer \
  && $ollama_installer \
  && rm $ollama_installer

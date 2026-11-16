@@ -8,6 +8,8 @@
 #
 # Run it after spack and the other tools are installed (the final image stages). 
 set -uo pipefail
+SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+bash "$SRC/install-codium-wrapper.sh" || exit 1
 
 DEST="${DESKTOP_ENTRY_DIR:-/usr/local/share/applications}"
 SYS_APPS=(/usr/share/applications /usr/local/share/applications)
@@ -65,9 +67,13 @@ entry() {
 entry paraview   ParaView    "Scientific data visualization"  "Graphics;Science;"        false paraview  "paraview"  "%F"  applications-science /usr/local/paraview-*/bin
 entry visit      VisIt       "Scientific data visualization"  "Graphics;Science;"        false visit     ""          ""    applications-science /usr/local/visit/bin
 entry paraprof   ParaProf     "TAU performance profile viewer" "Development;Profiling;"  false paraprof  "tau"       ""    utilities-system-monitor
-entry codium     VSCodium    "Code editor"                    "Development;IDE;"         false codium    ""          "--no-sandbox %F" vscodium /usr/local/codium/bin
+entry codium     VSCodium    "Code editor"                    "Development;IDE;"         false codium    ""          "%F"  vscodium /usr/local/codium/bin
 entry firefox    Firefox     "Web browser"                    "Network;WebBrowser;"      false firefox   ""          "%u"  web-browser /usr/local/firefox
 #entry jupyter    "Jupyter Notebook" "Interactive notebooks"   "Development;Science;"     true  jupyter   ""          "notebook" applications-development
 
-command -v update-desktop-database >/dev/null && update-desktop-database "$DEST" || true
+if command -v update-desktop-database >/dev/null; then
+  update-desktop-database "$DEST" || exit 1
+else
+  echo "[desktop] WARNING: update-desktop-database not found; MIME associations may not be cached" >&2
+fi
 exit 0
