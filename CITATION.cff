@@ -34,45 +34,26 @@ keywords:
   - AI/ML
 
 preferred-citation:
-  type: article
+  type: generic
   title: >-
-    Providing a Flexible and Comprehensive Software Stack Via Spack, an
-    Extreme-Scale Scientific Software Stack, and Software Development Kits
+    The Extreme-scale Scientific Software Stack and its Promise for the
+    Exascale Computing Era
   authors:
-    - family-names: Willenbring
-      given-names: James M.
-    - family-names: Shende
-      given-names: Sameer S.
-    - family-names: Gamblin
-      given-names: Todd
-  journal: "Computing in Science & Engineering"
-  volume: 26
-  issue: 1
-  start: 20
-  end: 30
-  year: 2024
-  doi: "10.1109/MCSE.2024.3395016"
+    - family-names: Heroux
+      given-names: Michael A.
+  conference:
+    name: >-
+      ScalA19: 10th Workshop on Latest Advances in Scalable Algorithms
+      for Large-Scale Systems, held with SC19
+    city: Denver
+    region: CO
+    country: US
+    date-start: 2019-11-18
+  notes: "Keynote presentation. Slides linked from the workshop program page."
+  year: 2019
+  url: "https://www.csm.ornl.gov/srt/conferences/Scala/2019/"
 
 references:
-  - type: generic
-    title: >-
-      The Extreme-scale Scientific Software Stack and its Promise for the
-      Exascale Computing Era
-    authors:
-      - family-names: Heroux
-        given-names: Michael A.
-    conference:
-      name: >-
-        ScalA19: 10th Workshop on Latest Advances in Scalable Algorithms
-        for Large-Scale Systems, held with SC19
-      city: Denver
-      region: CO
-      country: US
-      date-start: 2019-11-18
-    notes: "Keynote presentation. Slides linked from the workshop program page."
-    year: 2019
-    url: "https://www.csm.ornl.gov/srt/conferences/Scala/2019/"
-
   - type: generic
     title: >-
       The Extreme-Scale Scientific Software Stack (E4S): Delivering a
@@ -125,6 +106,25 @@ references:
     issue: 5
     year: 2024
     doi: "10.1177/10943420241271005"
+
+  - type: article
+    title: >-
+      Providing a Flexible and Comprehensive Software Stack Via Spack, an
+      Extreme-Scale Scientific Software Stack, and Software Development Kits
+    authors:
+      - family-names: Willenbring
+        given-names: James M.
+      - family-names: Shende
+        given-names: Sameer S.
+      - family-names: Gamblin
+        given-names: Todd
+    journal: "Computing in Science & Engineering"
+    volume: 26
+    issue: 1
+    start: 20
+    end: 30
+    year: 2024
+    doi: "10.1109/MCSE.2024.3395016"
 
   - type: article
     title: >-
