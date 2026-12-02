@@ -1,0 +1,142 @@
+# Citation File Format 1.2.0 — https://citation-file-format.github.io
+cff-version: 1.2.0
+message: >-
+  If you use E4S in your work, please cite it using the preferred
+  citation below. Related publications are listed under references.
+type: software
+title: "E4S: The Extreme-scale Scientific Software Stack"
+abstract: >-
+  E4S is a community effort to provide open-source software packages for
+  developing, deploying, and running scientific applications on HPC
+  platforms. It is a curated, Spack-based distribution of HPC and AI/ML
+  packages, available as from-source builds, binary build caches, and
+  containers.
+authors:
+  - name: "The E4S Project Team"
+  - family-names: Shende
+    given-names: Sameer
+    affiliation: "University of Oregon"
+  - family-names: Willenbring
+    given-names: James M.
+    affiliation: "Sandia National Laboratories"
+  - family-names: Heroux
+    given-names: Michael A.
+url: "https://e4s.io"
+repository-code: "https://github.com/E4S-Project/e4s"
+license: MIT
+keywords:
+  - HPC
+  - scientific software
+  - software ecosystem
+  - Spack
+  - containers
+  - exascale
+  - AI/ML
+
+preferred-citation:
+  type: article
+  title: >-
+    Providing a Flexible and Comprehensive Software Stack Via Spack, an
+    Extreme-Scale Scientific Software Stack, and Software Development Kits
+  authors:
+    - family-names: Willenbring
+      given-names: James M.
+    - family-names: Shende
+      given-names: Sameer S.
+    - family-names: Gamblin
+      given-names: Todd
+  journal: "Computing in Science & Engineering"
+  volume: 26
+  issue: 1
+  start: 20
+  end: 30
+  year: 2024
+  doi: "10.1109/MCSE.2024.3395016"
+
+references:
+  - type: generic
+    title: >-
+      The Extreme-scale Scientific Software Stack and its Promise for the
+      Exascale Computing Era
+    authors:
+      - family-names: Heroux
+        given-names: Michael A.
+    conference:
+      name: >-
+        ScalA19: 10th Workshop on Latest Advances in Scalable Algorithms
+        for Large-Scale Systems, held with SC19
+      city: Denver
+      region: CO
+      country: US
+      date-start: 2019-11-18
+    notes: "Keynote presentation. Slides linked from the workshop program page."
+    year: 2019
+    url: "https://www.csm.ornl.gov/srt/conferences/Scala/2019/"
+
+  - type: generic
+    title: >-
+      The Extreme-Scale Scientific Software Stack (E4S): Delivering a
+      Comprehensive Interoperable, Reusable Software Capability for the
+      HPC Community
+    authors:
+      - family-names: Heroux
+        given-names: Michael A.
+    conference:
+      name: "Platform for Advanced Scientific Computing (PASC 2019)"
+      city: Zurich
+      country: CH
+      date-start: 2019-06-12
+      date-end: 2019-06-14
+    institution:
+      name: "Sandia National Laboratories"
+    notes: "Presentation slides. SAND2019-6239C; OSTI ID 1640619."
+    year: 2019
+    url: "https://www.osti.gov/biblio/1640619"
+
+  - type: article
+    title: "ECP libraries and tools: An overview"
+    authors:
+      - family-names: Heroux
+        given-names: Michael A.
+      - family-names: McInnes
+        given-names: Lois Curfman
+      - family-names: Ahrens
+        given-names: James
+      - family-names: Gamblin
+        given-names: Todd
+      - family-names: Germann
+        given-names: Timothy C.
+      - family-names: Li
+        given-names: Xiaoye Sherry
+      - family-names: Mohror
+        given-names: Kathryn
+      - family-names: Munson
+        given-names: Todd
+      - family-names: Shende
+        given-names: Sameer
+      - family-names: Thakur
+        given-names: Rajeev
+      - family-names: Vetter
+        given-names: Jeffrey
+      - family-names: Willenbring
+        given-names: James
+    journal: "International Journal of High Performance Computing Applications"
+    volume: 38
+    issue: 5
+    year: 2024
+    doi: "10.1177/10943420241271005"
+
+  - type: article
+    title: >-
+      Scalable Delivery of Scalable Libraries and Tools: How ECP Delivered
+      a Software Ecosystem for Exascale and Beyond
+    authors:
+      - family-names: Heroux
+        given-names: Michael A.
+    journal: "Computing in Science & Engineering"
+    volume: 26
+    issue: 1
+    start: 9
+    end: 18
+    year: 2024
+    doi: "10.1109/MCSE.2024.3384937"
